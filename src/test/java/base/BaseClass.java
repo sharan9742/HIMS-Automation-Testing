@@ -25,14 +25,19 @@ public class BaseClass {
         driver = new ChromeDriver();
 
         driver.manage().window().maximize();
-        driver.get("http://13.233.178.34/dhr/login");
-
+        //driver.get("https://192.168.0.135:7030/");
+        //driver.get("https://svensadhr.com/dhr/#/login");
+        driver.get("https://192.168.0.230:7030/");
         System.out.println("🔐 Logging in...");
 
         // ✅ Login only once
         LoginPage lp = new LoginPage(driver);
-        lp.loginToApplication("abc@gmail.com", "Super@123");
-
+        //lp.loginToApplication("himsdemo", "Super@1234");
+//        lp.loginToApplication("NovaHealth", "Super@1234");
+        //lp.loginToApplication("GreenValley", "Super@1234");
+//        lp.loginToApplication("NovaCentral", "Super@1234");
+//        lp.loginToApplication("KLH", "Eoxys@110");
+        lp.loginToApplication("admin@elvh.com", "Test@123");
         System.out.println("✅ Login Successful");
     }
 

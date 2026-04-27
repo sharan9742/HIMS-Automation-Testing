@@ -23,20 +23,31 @@ public class LoginPage {
 
     // Username
     By userName = By.id("username");
-
-    // Password
-    By password = By.id("password");
-
-    // Next Button
-    By nextBtn = By.id("nextButton");
-
-    // Organization Dropdown
+    
+ // Next Button
+    By nextBtn = By.id("nextBtnUsername");
+    
+ // Organization Dropdown
     By orgDropdown = By.id("organization");
 
     // Organization Option
-    By orgName = By.xpath("//option[normalize-space()='ABCHospital']");
+    //By orgName = By.xpath("//option[normalize-space()='HIMS DEMO']");
+//    By orgName = By.xpath("//option[normalize-space()='NovaHealth']");
+    //By orgName = By.xpath("//option[normalize-space()='GreenValley']");
+//    By orgName = By.xpath("//option[normalize-space()='NovaCentral']");
+//    By orgName = By.xpath("//option[normalize-space()='ORG5']");
+    By orgName = By.xpath("//option[normalize-space()='Eleven Hospital']");
   //option[text()='ABCHospital']
     // Click Login Button
+    
+    // Password
+    By password = By.id("password");
+    
+    //Click Next
+    By nextBtn2 = By.id("nextBtnOrgPwd");
+    
+
+    
     public void clickLogin() {
         wait.until(ExpectedConditions.elementToBeClickable(loginBtn)).click();
     }
@@ -45,18 +56,13 @@ public class LoginPage {
     public void enterUsername(String uname) {
         wait.until(ExpectedConditions.visibilityOfElementLocated(userName)).sendKeys(uname);
     }
-
-    // Enter Password
-    public void enterPassword(String pass) {
-        wait.until(ExpectedConditions.visibilityOfElementLocated(password)).sendKeys(pass);
-    }
-
+    
     // Click Next
     public void clickNext() {
         wait.until(ExpectedConditions.elementToBeClickable(nextBtn)).click();
     }
-
-    // Select Organization
+    
+ // Select Organization
     public void selectOrganization() {
         WebElement dropdown = wait.until(
                 ExpectedConditions.elementToBeClickable(orgDropdown));
@@ -65,19 +71,33 @@ public class LoginPage {
         wait.until(ExpectedConditions.elementToBeClickable(orgName)).click();
         System.out.println("After Org Selection URL: " + driver.getCurrentUrl());
     }
-    
-    public void clickSignin() {
-    	WebElement clicksigIn = driver.findElement(By.id("signInButton"));
-    	clicksigIn.click();
+
+    // Enter Password
+    public void enterPassword(String pass) {
+        wait.until(ExpectedConditions.visibilityOfElementLocated(password)).sendKeys(pass);
     }
+
+   
+ // Click Next
+    public void clickNext2() {
+        wait.until(ExpectedConditions.elementToBeClickable(nextBtn2)).click();
+    }
+    
+    
+//    public void clickSignin() {
+//    	WebElement clicksigIn = driver.findElement(By.id("signInButton"));
+//    	clicksigIn.click();
+//    }
     
     public void loginToApplication(String username, String pass) {
 
         clickLogin();
         enterUsername(username);
-        enterPassword(pass);
         clickNext();
         selectOrganization();
-        clickSignin();
+        enterPassword(pass);
+        clickNext2();
+        
+       // clickSignin();
     }
 }
